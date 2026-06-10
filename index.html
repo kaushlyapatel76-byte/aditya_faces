@@ -620,6 +620,45 @@
         .gallery-item:nth-child(7) { --item-delay: 0.7s; }
         .gallery-item:nth-child(8) { --item-delay: 0.8s; }
 
+        /* Best Photo Badge */
+        .gallery-item.best-photo {
+            grid-column: span 1;
+            animation: bestPhotoPulse 2s ease-in-out infinite, itemSlideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0s both;
+        }
+
+        @keyframes bestPhotoPulse {
+            0%, 100% {
+                box-shadow: 0 20px 60px rgba(102, 126, 234, 0.25), 
+                           0 0 0 0 rgba(255, 107, 107, 0.3);
+            }
+            50% {
+                box-shadow: 0 20px 60px rgba(102, 126, 234, 0.25), 
+                           0 0 0 15px rgba(255, 107, 107, 0);
+            }
+        }
+
+        .best-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8c42);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            z-index: 10;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            animation: badgeFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes badgeFloat {
+            0%, 100% { transform: translateY(0) rotateZ(0deg); }
+            50% { transform: translateY(-10px) rotateZ(2deg); }
+        }
+
         .gallery-item img {
             width: 100%;
             height: 100%;
@@ -1010,97 +1049,6 @@
             }
         }
 
-        /* Glitch Text Effect */
-        @keyframes glitch1 {
-            0% { clip-path: inset(40% 0 61% 0); transform: translate(-2px, -2px); }
-            20% { clip-path: inset(92% 0 1% 0); transform: translate(2px, 2px); }
-            40% { clip-path: inset(43% 0 1% 0); transform: translate(-2px, 2px); }
-            60% { clip-path: inset(25% 0 58% 0); transform: translate(2px, -2px); }
-            80% { clip-path: inset(54% 0 7% 0); transform: translate(-2px, -2px); }
-            100% { clip-path: inset(58% 0 43% 0); transform: translate(2px, 2px); }
-        }
-
-        @keyframes glitch2 {
-            0% { clip-path: inset(15% 0 58% 0); transform: translate(2px, -2px); }
-            20% { clip-path: inset(35% 0 36% 0); transform: translate(-2px, 2px); }
-            40% { clip-path: inset(54% 0 7% 0); transform: translate(2px, 2px); }
-            60% { clip-path: inset(21% 0 58% 0); transform: translate(-2px, -2px); }
-            80% { clip-path: inset(88% 0 1% 0); transform: translate(2px, 2px); }
-            100% { clip-path: inset(40% 0 59% 0); transform: translate(-2px, -2px); }
-        }
-
-        /* Neon Glow Effect */
-        .neon {
-            text-shadow: 0 0 10px rgba(102, 126, 234, 0.8),
-                         0 0 20px rgba(240, 147, 251, 0.6),
-                         0 0 30px rgba(102, 126, 234, 0.4);
-            animation: neonFlicker 2s ease-in-out infinite;
-        }
-
-        @keyframes neonFlicker {
-            0%, 18%, 22%, 25%, 53%, 57%, 100% {
-                text-shadow: 0 0 10px rgba(102, 126, 234, 0.8),
-                             0 0 20px rgba(240, 147, 251, 0.6),
-                             0 0 30px rgba(102, 126, 234, 0.4);
-            }
-            20%, 24%, 55% {
-                text-shadow: 0 0 5px rgba(102, 126, 234, 0.4);
-            }
-        }
-
-        /* Particle Background */
-        .particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: radial-gradient(circle, var(--primary), var(--tertiary));
-            border-radius: 50%;
-            opacity: 0.5;
-            animation: particleFloat var(--duration) infinite;
-        }
-
-        @keyframes particleFloat {
-            0% {
-                transform: translateY(0) translateX(0);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.5;
-            }
-            90% {
-                opacity: 0.5;
-            }
-            100% {
-                transform: translateY(-100vh) translateX(var(--tx));
-                opacity: 0;
-            }
-        }
-
-        /* Ultra Advanced Hover States */
-        .gallery-item {
-            perspective: 1000px;
-        }
-
-        .gallery-item:hover {
-            animation: cardHoverRotate 0.6s ease-out;
-        }
-
-        @keyframes cardHoverRotate {
-            0% { transform: rotateX(0deg) rotateY(0deg); }
-            50% { transform: rotateX(5deg) rotateY(-5deg); }
-            100% { transform: rotateX(0deg) rotateY(0deg) translateY(-15px) scale(1.05); }
-        }
-
         @media (max-width: 480px) {
             .scroll-indicator {
                 width: 50px;
@@ -1120,6 +1068,13 @@
             .social-icon {
                 width: 45px;
                 height: 45px;
+            }
+
+            .best-badge {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+                top: 10px;
+                right: 10px;
             }
         }
     </style>
@@ -1191,6 +1146,15 @@
         // ===== GALLERY DATA =====
         const galleryData = [
             {
+                id: 0,
+                src: 'https://i.ibb.co/20sY5Dgb/IMG-20260607-100825.jpg',
+                title: '✨ BEST ✨',
+                description: 'Award Winning Masterpiece',
+                category: 'featured',
+                featured: true,
+                isBest: true
+            },
+            {
                 id: 1,
                 src: 'https://i.ibb.co/TxyQxM07/IMG-20260608-164829.jpg',
                 title: 'Elegance',
@@ -1210,7 +1174,7 @@
                 id: 3,
                 src: 'https://i.ibb.co/ymmS1Dm4/IMG-20260608-120443.jpg',
                 title: 'Essence',
-                description: 'Award-winning',
+                description: 'Artistic vision',
                 category: 'featured',
                 featured: true
             },
@@ -1218,7 +1182,7 @@
                 id: 4,
                 src: 'https://i.ibb.co/BYccqD2/IMG-20260608-164818.jpg',
                 title: 'Vision',
-                description: 'Artistic vision',
+                description: 'Scenic beauty',
                 category: 'landscape',
                 featured: false
             },
@@ -1250,9 +1214,13 @@
 
             data.forEach((item, index) => {
                 const card = document.createElement('div');
-                card.className = 'gallery-item';
+                card.className = 'gallery-item' + (item.isBest ? ' best-photo' : '');
                 card.style.setProperty('--item-delay', `${index * 0.1}s`);
+                
+                const badgeHTML = item.isBest ? '<div class="best-badge">⭐ BEST ⭐</div>' : '';
+                
                 card.innerHTML = `
+                    ${badgeHTML}
                     <img src="${item.src}" alt="${item.title}" loading="lazy">
                     <div class="gallery-info">
                         <h3>${item.title}</h3>
